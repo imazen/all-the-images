@@ -14,7 +14,7 @@
 # ============================================================================
 # Stage: base — shared build toolchain
 # ============================================================================
-FROM ubuntu:24.04 AS base
+FROM ubuntu:25.10 AS base
 
 ENV DEBIAN_FRONTEND=noninteractive
 RUN apt-get update && apt-get install -y --no-install-recommends \
@@ -398,7 +398,7 @@ RUN git clone --depth 1 --branch v${LIBHEIF_VERSION} \
 # ============================================================================
 # Stage: runtime — all binaries + Python + generation scripts
 # ============================================================================
-FROM ubuntu:24.04 AS runtime
+FROM ubuntu:25.10 AS runtime
 
 ENV DEBIAN_FRONTEND=noninteractive
 RUN apt-get update && apt-get install -y --no-install-recommends \
